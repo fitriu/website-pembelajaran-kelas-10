@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Belajar Kelas 10</title>
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icon untuk tab browser (Emoji Buku) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+    <style>
+        /* Menggunakan font Inter sebagai font utama */
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        /* Efek transisi halus untuk elemen yang disembunyikan/ditampilkan */
+        .content-view {
+            transition: opacity 0.3s ease-in-out, visibility 0.3s;
+        }
+        .hidden {
+            visibility: hidden;
+            opacity: 0;
+            display: none;
+        }
+        .visible {
+            visibility: visible;
+            opacity: 1;
+            display: block;
+        }
+        /* Style untuk video responsif */
+        .aspect-video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+        }
+        .aspect-video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Header / Navigasi Utama -->
+    <header class="bg-white/95 backdrop-blur-sm shadow-md sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo / Judul Website -->
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold text-indigo-600">
+                        📚 SinauKelas10
+                    </span>
+                </div>
+                <!-- Navigasi Desktop -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#" onclick="showView('view-home')" class="nav-link text-gray-700 hover:bg-indigo-500 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Mata Pelajaran</a>
+                        <a href="#" onclick="showView('view-about')" class="nav-link text-gray-700 hover:bg-indigo-500 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Tentang</a>
+                        <a href="#" onclick="showView('view-admin')" class="nav-link text-gray-700 hover:bg-indigo-500 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Pengaturan Admin</a>
+                        <a href="#" onclick="showView('view-help')" class="nav-link text-gray-700 hover:bg-indigo-500 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Bantuan</a>
+                    </div>
+                </div>
+                <!-- Tombol Menu Mobile -->
+                <div class="-mr-2 flex md:hidden">
+                    <button typebutton="button" id="mobile-menu-button" class="bg-gray-100 inline-flex items-center justify-center p-2 rounded-md text-gray-600 hover:text-white hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-100 focus:ring-white">
+                        <span class="sr-only">Buka menu utama</span>
+                        <!-- Icon Hamburger -->
+                        <svg id="icon-hamburger" class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <!-- Icon Close (X) -->
+                        <svg id="icon-close" class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <!-- Menu Mobile (Dropdown) -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#" onclick="showView('view-home'); toggleMobileMenu();" class="nav-link text-gray-700 hover:bg-indigo-500 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Mata Pelajaran</a>
+                <a href="#" onclick="showView('view-about'); toggleMobileMenu();" class="nav-link text-gray-700 hover:bg-indigo-500 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Tentang</a>
+                <a href="#" onclick="showView('view-admin'); toggleMobileMenu();" class="nav-link text-gray-700 hover:bg-indigo-500 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Pengaturan Admin</a>
+                <a href="#" onclick="showView('view-help'); toggleMobileMenu();" class="nav-link text-gray-700 hover:bg-indigo-500 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Bantuan</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        
+        <!-- Tampilan 1: Home (Daftar Mata Pelajaran) -->
+        <div id="view-home" class="content-view visible px-4 py-6 sm:px-0">
+            <header class="mb-6">
+                <h1 class="text-3xl font-bold tracking-tight text-gray-900">Selamat Datang, Siswa!</h1>
+                <p class="text-lg text-gray-600 mt-2">Pilih mata pelajaran yang ingin kamu pelajari hari ini.</p>
+            </header>
+            <div id="subject-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Kartu Mata Pelajaran akan dimuat di sini oleh JavaScript -->
+            </div>
+        </div>
+
+        <!-- Tampilan 2: Detail Mata Pelajaran (Daftar Bab) -->
+        <div id="view-subject-detail" class="content-view hidden px-4 py-6 sm:px-0">
+            <button onclick="showView('view-home')" class="mb-6 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                <!-- SVG Icon "Back" -->
+                <svg class="mr-2 -ml-1 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                Kembali ke Mata Pelajaran
+            </button>
+            <header class="mb-6">
+                <h1 id="subject-detail-title" class="text-3xl font-bold tracking-tight text-gray-900"></h1>
+                <p class="text-lg text-gray-600 mt-2">Pilih bab untuk memulai.</p>
+            </header>
+            <div id="chapter-list" class="space-y-4">
+                <!-- Daftar Bab akan dimuat di sini -->
+            </div>
+        </div>
+
+        <!-- Tampilan 3: Detail Bab (Materi Pembelajaran) -->
+        <div id="view-chapter-detail" class="content-view hidden px-4 py-6 sm:px-0">
+            <button onclick="loadSubjectDetail(window.currentSubjectId)" class="mb-6 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                <!-- SVG Icon "Back" -->
+                <svg class="mr-2 -ml-1 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                Kembali ke Daftar Bab
+            </button>
+            <div class="bg-white rounded-xl shadow-xl overflow-hidden">
+                <div class="p-6 md:p-10">
+                    <h1 id="chapter-detail-title" class="text-3xl font-bold text-gray-900 mb-2"></h1>
+                    <p id="chapter-detail-desc" class="text-lg text-gray-600 mb-8"></p>
+                    
+                    <!-- Konten Materi akan dimuat di sini -->
+                    <div id="material-content" class="prose prose-lg max-w-none prose-indigo prose-img:rounded-lg prose-img:shadow-md">
+                        <!-- 
+                        Konten materi akan dimuat di sini oleh JS.
+                        Class 'prose' dari Tailwind akan otomatis memformat teks,
+                        gambar, dan elemen lainnya agar terlihat rapi.
+                        -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tampilan 4: Tentang -->
+        <div id="view-about" class="content-view hidden px-4 py-6 sm:px-0">
+            <div class="bg-white rounded-xl shadow-xl overflow-hidden p-6 md:p-10">
+                <h1 class="text-3xl font-bold tracking-tight text-gray-900 mb-4">Tentang SinauKelas10</h1>
+                <div class="prose prose-lg max-w-none">
+                    <p>Website ini adalah platform pembelajaran digital yang dirancang khusus untuk siswa SMA Kelas 10.</p>
+                    <p>Dibuat oleh seorang guru berpengalaman yang antusias dengan potensi konten digital, platform ini bertujuan untuk menyajikan materi pembelajaran dengan cara yang menarik, interaktif, dan mudah diakses kapan saja, di mana saja.</p>
+                    <p>Kami percaya bahwa pembelajaran harus menyenangkan dan relevan dengan dunia modern. Selamat belajar!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tampilan 5: Pengaturan Admin -->
+        <div id="view-admin" class="content-view hidden px-4 py-6 sm:px-0">
+            <div class="bg-white rounded-xl shadow-xl overflow-hidden p-6 md:p-10">
+                <h1 class="text-3xl font-bold tracking-tight text-gray-900 mb-4">Pengaturan Admin</h1>
+                <div class="prose prose-lg max-w-none">
+                    <p>Halaman ini ditujukan untuk admin (guru) mengelola konten. Fitur ini dalam pengembangan, namun berikut adalah contoh formulir untuk mengunggah materi baru.</p>
+                    <form class="space-y-4 mt-6 not-prose">
+                        <div>
+                            <label for="subject-select" class="block text-sm font-medium text-gray-700">Pilih Mata Pelajaran</label>
+                            <select id="subject-select" name="subject-select" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+                                <option>Matematika</option>
+                                <option>Biologi</option>
+                                <option>Sejarah Indonesia</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="chapter-title" class="block text-sm font-medium text-gray-700">Judul Bab Baru</label>
+                            <input type="text" name="chapter-title" id="chapter-title" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md" placeholder="Contoh: Bab 3 - Virus">
+                        </div>
+                        <div>
+                            <label for="content-upload" class="block text-sm font-medium text-gray-700">Unggah Materi (File)</label>
+                            <input type="file" name="content-upload" id="content-upload" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-600 hover:file:bg-indigo-100">
+                        </div>
+                        <button type="submit" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            Simpan Materi
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tampilan 6: Bantuan -->
+        <div id="view-help" class="content-view hidden px-4 py-6 sm:px-0">
+            <div class="bg-white rounded-xl shadow-xl overflow-hidden p-6 md:p-10">
+                <h1 class="text-3xl font-bold tracking-tight text-gray-900 mb-4">Pusat Bantuan</h1>
+                <div class="prose prose-lg max-w-none">
+                    <p>Mengalami kesulitan? Berikut adalah beberapa pertanyaan yang sering diajukan:</p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Bagaimana cara memulai belajar?</strong><br>
+                            Cukup klik pada salah satu mata pelajaran di halaman utama, pilih bab yang diinginkan, dan materi akan langsung tampil.</li>
+                        <li><strong>Materi apa saja yang tersedia?</strong><br>
+                            Kami menyediakan materi dalam berbagai format, termasuk rangkuman teks, video penjelasan, gambar ilustratif, dan kuis interaktif untuk menguji pemahaman Anda.</li>
+                        <li><strong>Apakah website ini gratis?</strong><br>
+                            Ya, platform ini gratis digunakan untuk semua siswa.</li>
+                    </ul>
+                    <p class="mt-4">Jika Anda masih memiliki pertanyaan, jangan ragu untuk menghubungi admin sekolah Anda atau kirim email ke <a href="mailto:admin@sinaukelas10.id">admin@sinaukelas10.id</a>.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-12">
+        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center text-gray-500 text-sm">
+            &copy; 2025 Platform Belajar SinauKelas10. Dibuat dengan ❤️ untuk pendidikan Indonesia.
+        </div>
+    </footer>
+
+    <script>
+        // --- DATA SIMULASI (Mock Data) ---
+        // Data ini mensimulasikan database konten Anda
+        const mockData = {
+            matematika: {
+                title: "Matematika X",
+                description: "Eksponen, Logaritma, dan Persamaan Kuadrat",
+                // SVG Icon dari Heroicons (Academic Cap)
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M12 14l9-5-9-5-9 5 9 5z" /><path d="M12 14l6.16-3.422a12.083 12.083 0 01.281-5.572 1 1 0 00-.724-1.126l-6-3a1 1 0 00-.992 0l-6 3a1 1 0 00-.724 1.126 12.083 12.083 0 01.281 5.572L12 14z" /><path d="M12 14l9-5-9-5-9 5 9 5z" opacity="0.4" /><path d="M12 14.016V21.42a1 1 0 00.823.984l5-2a1 1 0 00.177-1.984L12 18l-5.992 2.408a1 1 0 00.177 1.984l5 2A1 1 0 0012 21.42V14.016z" /></svg>`,
+                bgColor: "bg-gradient-to-br from-indigo-500 to-blue-600",
+                chapters: [
+                    {
+                        title: "Bab 1: Eksponen dan Bentuk Akar",
+                        description: "Memahami sifat-sifat eksponen dan cara menyederhanakan bentuk akar.",
+                        materials: [
+                            { type: "text", content: "<h3>Pengertian Eksponen</h3><p>Eksponen adalah bentuk perkalian berulang dari suatu bilangan yang sama. Bentuk umum dari eksponen adalah $a^n$ (dibaca 'a pangkat n'), di mana 'a' adalah bilangan pokok (basis) dan 'n' adalah pangkat (eksponen).</p><p>Sifat-sifat eksponen sangat penting untuk dipelajari:</p><ul><li>$a^m \cdot a^n = a^{m+n}$</li><li>$\\frac{a^m}{a^n} = a^{m-n}$</li><li>$(a^m)^n = a^{m \cdot n}$</li><li>$(ab)^n = a^n b^n$</li><li>$(\\frac{a}{b})^n = \\frac{a^n}{b^n}$</li><li>$a^0 = 1$ (untuk $a \\neq 0$)</li></ul>" },
+                            { type: "image", src: "https://placehold.co/800x400/EBF4FF/1D4ED8?text=Grafik+Fungsi+Eksponen", alt: "Grafik fungsi eksponen y = 2^x" },
+                            { type: "text", content: "<h3>Contoh Soal</h3><p>Sederhanakan bentuk $\\frac{(x^2y^3)^2}{x^3y}$</p><p><strong>Jawaban:</strong><br>$\\frac{(x^2y^3)^2}{x^3y} = \\frac{x^{2 \\cdot 2}y^{3 \\cdot 2}}{x^3y} = \\frac{x^4y^6}{x^3y} = x^{4-3}y^{6-1} = x^1y^5 = xy^5$</p>" },
+                            { type: "video", youtubeId: "V0D61-E0coE" }, // Contoh ID video YouTube
+                        ]
+                    },
+                    {
+                        title: "Bab 2: Logaritma",
+                        description: "Konsep dasar logaritma dan hubungannya dengan eksponen.",
+                        materials: [
+                            { type: "text", content: "<h3>Hubungan Logaritma dan Eksponen</h3><p>Logaritma adalah kebalikan (invers) dari eksponen. Jika $a^n = b$, maka bentuk logaritmanya adalah $^alog b = n$.</p>" },
+                            { type: "quiz", 
+                              question: "Bentuk logaritma dari $2^3 = 8$ adalah...",
+                              options: [
+                                  "$^3log 2 = 8$",
+                                  "$^2log 8 = 3$",
+                                  "$^8log 2 = 3$",
+                                  "$^2log 3 = 8$"
+                              ],
+                              correct: 1 // index dari jawaban benar (0, 1, 2, 3)
+                            }
+                        ]
+                    }
+                ]
+            },
+            biologi: {
+                title: "Biologi X",
+                description: "Ruang Lingkup Biologi, Keanekaragaman Hayati, dan Virus",
+                // SVG Icon dari Heroicons (Beaker)
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.348-.47a2 2 0 01-1.48-2.31A7.03 7.03 0 0012 4.028a7.03 7.03 0 00-2.578 8.073 2 2 0 01-1.48 2.31l-2.348.47a2 2 0 00-1.022.547M12 21a9 9 0 008.05-4.006 1 1 0 00-.782-1.565l-2.348-.47a2 2 0 01-1.479-2.31A7.03 7.03 0 0012 4.028a7.03 7.03 0 00-2.578 8.073 2 2 0 01-1.48 2.31l-2.348.47a1 1 0 00-.782 1.565A9 9 0 0012 21z" /></svg>`,
+                bgColor: "bg-gradient-to-br from-green-500 to-teal-600",
+                chapters: [
+                    {
+                        title: "Bab 1: Ruang Lingkup Biologi",
+                        description: "Pengenalan biologi sebagai ilmu dan metode ilmiah.",
+                        materials: [
+                            { type: "text", content: "<h3>Apa itu Biologi?</h3><p>Biologi berasal dari bahasa Yunani, 'bios' (hidup) dan 'logos' (ilmu). Jadi, biologi adalah ilmu yang mempelajari tentang makhluk hidup dan kehidupannya.</p>" },
+                            { type: "image", src: "https://placehold.co/800x400/D1FAE5/065F46?text=Metode+Ilmiah", alt: "Diagram langkah-langkah metode ilmiah" }
+                        ]
+                    },
+                    {
+                        title: "Bab 2: Virus",
+                        description: "Ciri-ciri, struktur, dan replikasi virus.",
+                        materials: [
+                            { type: "text", content: "<h3>Struktur Virus</h3><p>Virus memiliki struktur yang sangat sederhana, terdiri dari materi genetik (DNA atau RNA) yang diselubungi oleh kapsid (selubung protein). Virus bukan merupakan sel (aseluler).</p>" },
+                            { type: "video", youtubeId: "8FqlTAYuc_I" }, // Contoh ID video YouTube
+                            { type: "text", content: "<p>Virus bereplikasi dengan cara mengambil alih mesin seluler dari inang yang diinfeksinya. Terdapat dua daur replikasi, yaitu daur litik dan lisogenik.</p>" },
+                            { type: "quiz", 
+                              question: "Bagian terluar virus yang berupa selubung protein disebut...",
+                              options: [
+                                  "DNA",
+                                  "RNA",
+                                  "Kapsid",
+                                  "Membran sel"
+                              ],
+                              correct: 2
+                            }
+                        ]
+                    }
+                ]
+            },
+            sejarah: {
+                title: "Sejarah Indonesia X",
+                description: "Manusia Purba, Kerajaan Hindu-Buddha & Islam",
+                // SVG Icon dari Heroicons (Library)
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v-4m8 4v-4H8v4m8 4H8m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>`,
+                bgColor: "bg-gradient-to-br from-yellow-500 to-orange-600",
+                chapters: [
+                    {
+                        title: "Bab 1: Manusia Purba di Indonesia",
+                        description: "Jenis-jenis manusia purba dan hasil kebudayaannya.",
+                        materials: [
+                            { type: "text", content: "<h3>Jenis Manusia Purba</h3><p>Di Indonesia, ditemukan beberapa jenis fosil manusia purba, antara lain <em>Meganthropus Paleojavanicus</em>, <em>Pithecanthropus Erectus</em>, dan <em>Homo Sapiens</em> (seperti Homo Wajakensis).</p>" },
+                            { type: "image", src: "https://placehold.co/800x400/FEF9C3/92400E?text=Peta+Persebaran+Manusia+Purba", alt: "Peta persebaran penemuan fosil manusia purba di Indonesia" }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // --- Variabel Global ---
+        // Menyimpan ID mata pelajaran yang sedang aktif
+        window.currentSubjectId = null;
+
+        // --- Fungsi Navigasi Tampilan (View) ---
+        function showView(viewId) {
+            // Sembunyikan semua tampilan
+            document.querySelectorAll('.content-view').forEach(view => {
+                view.classList.add('hidden');
+                view.classList.remove('visible');
+            });
+
+            // Tampilkan view yang diminta
+            const activeView = document.getElementById(viewId);
+            if (activeView) {
+                activeView.classList.remove('hidden');
+                activeView.classList.add('visible');
+            }
+            
+            // Gulir ke atas halaman
+            window.scrollTo(0, 0);
+        }
+
+        // --- Fungsi untuk Memuat Konten ---
+
+        // 1. Memuat Daftar Mata Pelajaran (Home)
+        function loadSubjects() {
+            const grid = document.getElementById('subject-grid');
+            if (!grid) return; // Pemeriksaan keamanan
+            grid.innerHTML = ''; // Kosongkan grid
+            for (const subjectId in mockData) {
+                const subject = mockData[subjectId];
+                const cardHtml = `
+                    <div class="relative rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:scale-105 hover:shadow-2xl cursor-pointer" onclick="loadSubjectDetail('${subjectId}')">
+                        <div class="absolute inset-0 ${subject.bgColor} opacity-80"></div>
+                        <div class="relative p-6 h-48 flex flex-col justify-between">
+                            <div>
+                                ${subject.icon}
+                            </div>
+                            <div>
+                                <h2 class="text-2xl font-bold text-white">${subject.title}</h2>
+                                <p class="text-white text-opacity-90 text-sm">${subject.description}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += cardHtml;
+            }
+        }
+
+        // 2. Memuat Detail Mata Pelajaran (Daftar Bab)
+        function loadSubjectDetail(subjectId) {
+            window.currentSubjectId = subjectId; // Simpan ID mata pelajaran
+            const subject = mockData[subjectId];
+            if (!subject) return; // Pemeriksaan keamanan
+            
+            document.getElementById('subject-detail-title').innerText = subject.title;
+            
+            const list = document.getElementById('chapter-list');
+            if (!list) return;
+            list.innerHTML = ''; // Kosongkan daftar
+            
+            if (subject.chapters.length === 0) {
+                list.innerHTML = '<p class="text-gray-500">Belum ada bab untuk mata pelajaran ini.</p>';
+                showView('view-subject-detail');
+                return;
+            }
+
+            subject.chapters.forEach((chapter, index) => {
+                const itemHtml = `
+                    <a href="#" onclick="loadChapterDetail('${subjectId}', ${index})" class="block bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200">
+                        <h3 class="text-xl font-semibold text-indigo-700">${chapter.title}</h3>
+                        <p class="text-gray-600 mt-1">${chapter.description}</p>
+                    </a>
+                `;
+                list.innerHTML += itemHtml;
+            });
+            
+            showView('view-subject-detail');
+        }
+
+        // 3. Memuat Detail Bab (Materi)
+        function loadChapterDetail(subjectId, chapterIndex) {
+            const chapter = mockData[subjectId]?.chapters[chapterIndex];
+            if (!chapter) return; // Pemeriksaan keamanan
+            
+            document.getElementById('chapter-detail-title').innerText = chapter.title;
+            document.getElementById('chapter-detail-desc').innerText = chapter.description;
+            
+            const content = document.getElementById('material-content');
+            if (!content) return;
+            content.innerHTML = ''; // Kosongkan konten
+            
+            chapter.materials.forEach(material => {
+                content.innerHTML += renderMaterial(material);
+            });
+            
+            showView('view-chapter-detail');
+            
+            // Jika ada MathJax (untuk rumus), render ulang
+            // Ini memastkan rumus matematika tampil dengan benar
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise([content]).catch(function (err) {
+                    console.error('MathJax typeset error: ' + err.message);
+                });
+            }
+        }
+
+        // 4. Merender setiap jenis materi
+        function renderMaterial(material) {
+            switch (material.type) {
+                case 'text':
+                    return `<div class="mb-6">${material.content}</div>`;
+                case 'image':
+                    return `
+                        <figure class="mb-6">
+                            <img src="${material.src}" alt="${material.alt}" class="rounded-lg shadow-md w-full h-auto" onerror="this.src='https://placehold.co/800x400/FEE2E2/B91C1C?text=Gambar+Gagal+Dimuat'; this.onerror=null;">
+                            <figcaption class="text-center text-sm text-gray-500 mt-2">${material.alt}</figcaption>
+                        </figure>
+                    `;
+                case 'video':
+                    return `
+                        <div class="mb-6 aspect-video-container rounded-lg shadow-md overflow-hidden">
+                            <iframe src="https://www.youtube.com/embed/${material.youtubeId}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                    `;
+                case 'quiz':
+                    // 'not-prose' untuk menghentikan styling otomatis dari Tailwind 'prose'
+                    let optionsHtml = material.options.map((option, index) => {
+                        return `<button class="quiz-option block w-full text-left p-4 border border-gray-300 rounded-lg hover:bg-gray-100 focus:outline-none" data-index="${index}">${option}</button>`;
+                    }).join('');
+                    
+                    return `
+                        <div class="my-8 p-6 border-2 border-indigo-200 border-dashed rounded-lg bg-indigo-50 not-prose">
+                            <h4 class="text-lg font-semibold mb-4 text-gray-900">Yuk, Coba Kuis Singkat!</h4>
+                            <p class="mb-4 text-gray-700">${material.question}</p>
+                            <div class="space-y-3" id="quiz-${Date.now()}" data-correct="${material.correct}">
+                                ${optionsHtml}
+                            </div>
+                            <div class="quiz-feedback mt-4 text-sm font-medium"></div>
+                        </div>
+                    `;
+                default:
+                    return '<p class="text-red-500">Format materi tidak dikenali.</p>';
+            }
+        }
+
+        // --- Event Listener untuk Kuis ---
+        document.body.addEventListener('click', function(e) {
+            // Gunakan 'closest' untuk menangani klik pada teks di dalam tombol
+            const quizOption = e.target.closest('.quiz-option');
+            if (quizOption) {
+                const quizContainer = quizOption.parentElement;
+                const feedbackEl = quizContainer.nextElementSibling;
+                if (!feedbackEl) return;
+
+                const correctIndex = quizContainer.dataset.correct;
+                const selectedIndex = quizOption.dataset.index;
+                
+                // Hapus status sebelumnya dan nonaktifkan tombol
+                quizContainer.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('bg-red-200', 'text-red-800', 'border-red-400');
+                    opt.classList.remove('bg-green-200', 'text-green-800', 'border-green-400');
+                    opt.disabled = true; // Nonaktifkan setelah memilih
+                });
+
+                if (selectedIndex == correctIndex) {
+                    quizOption.classList.add('bg-green-200', 'text-green-800', 'border-green-400');
+                    feedbackEl.innerText = 'Jawaban kamu benar! 👍';
+                    feedbackEl.className = 'quiz-feedback mt-4 text-sm font-medium text-green-700';
+                } else {
+                    quizOption.classList.add('bg-red-200', 'text-red-800', 'border-red-400');
+                    // Tunjukkan jawaban yang benar
+                    const correctOption = quizContainer.querySelector(`[data-index='${correctIndex}']`);
+                    if (correctOption) {
+                        correctOption.classList.add('bg-green-200', 'text-green-800', 'border-green-400');
+                    }
+                    feedbackEl.innerText = 'Oops, masih kurang tepat. Jawaban yang benar telah ditandai hijau.';
+                    feedbackEl.className = 'quiz-feedback mt-4 text-sm font-medium text-red-700';
+                }
+            }
+        });
+
+        // --- Event Listener untuk Menu Mobile ---
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconHamburger = document.getElementById('icon-hamburger');
+        const iconClose = document.getElementById('icon-close');
+        
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+            iconHamburger.classList.toggle('hidden');
+            iconClose.classList.toggle('hidden');
+        }
+        
+        if (mobileMenuButton) {
+            mobileMenuButton.addEventListener('click', toggleMobileMenu);
+        }
+
+        // --- Inisialisasi Saat Halaman Dimuat ---
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSubjects(); // Muat daftar mata pelajaran
+            showView('view-home'); // Tampilkan halaman home
+        });
+
+        // --- Memuat MathJax untuk rumus matematika ---
+        // Ini opsional, tapi sangat berguna untuk pelajaran MIPA
+        // Konfigurasi untuk mengenali $...$ sebagai inline math
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+        
+        (function () {
+            var script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js';
+            script.async = true;
+            document.head.appendChild(script);
+        })();
+
+    </script>
+</body>
+</html>
+
